@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Столовая 513 · Предзаказ питания · ГБОУ Гимназия № 513</title>
+
+  <!-- Шрифты Google Fonts: PT Serif, Golos Text, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        borderRadius: {
+          none: '0px',
+          DEFAULT: '0px',
+        },
+        extend: {
+          colors: {
+            paper: '#F3EFE6',
+            panel: '#EAE4D6',
+            field: '#E2DACB',
+            ink: '#1A1917',
+            muted: '#5C574E',
+            line: '#CFC7B8',
+            accent: '#8A2C22',
+            accentHover: '#6E221A',
+            ok: '#2F5238',
+            skel: '#DDD5C5',
+          },
+          fontFamily: {
+            serif: ['"PT Serif"', 'Georgia', 'serif'],
+            sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Строгие визуальные ограничения: острые углы 0px, без теней, градиентов и размытия */
+    *, *::before, *::after {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background-image: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    html, body {
+      background-color: #F3EFE6;
+      color: #1A1917;
+      font-family: 'Golos Text', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Плоский скелетон загрузки без градиентов и свечения */
+    @keyframes flatPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-tone {
+      background-color: #DDD5C5;
+      animation: flatPulse 1.1s ease-in-out infinite;
+    }
+
+    /* Чёткий фокус клавиатуры */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #8A2C22;
+      outline-offset: 2px;
+    }
+
+    /* Квадратный чекбокс и радиокнопка без скруглений */
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #1A1917;
+      background-color: #F3EFE6;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    input[type="checkbox"]:disabled,
+    input[type="radio"]:disabled {
+      border-color: #CFC7B8;
+      background-color: #E2DACB;
+      cursor: not-allowed;
+    }
+    input[type="checkbox"]::before,
+    input[type="radio"]::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #8A2C22;
+      transform: scale(0);
+    }
+    input[type="checkbox"]:checked::before,
+    input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    /* Стили печати: печатается только талон на выдачу */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printableTicket, #printableTicket * {
+        visibility: visible !important;
+      }
+      #printableTicket {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        border: 1px solid #1A1917 !important;
+        background-color: #F3EFE6 !important;
+        padding: 24px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-accent selection:text-paper pb-20 lg:pb-0">
+
+  <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ (HEADER) -->
+  <header class="sticky top-0 z-40 bg-paper border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Логотип и название сервиса -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" stroke="#1A1917" stroke-width="1.5"/>
+            <rect x="4" y="4" width="28" height="28" stroke="#8A2C22" stroke-width="1"/>
+            <text x="18" y="22" text-anchor="middle" fill="#1A1917" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">513</text>
+          </svg>
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-tight">
+              СТОЛОВАЯ 513 · ПРЕДЗАКАЗ ПИТАНИЯ
+            </h1>
+            <p class="font-mono text-[11px] text-muted uppercase tracking-wider">
+              ГБОУ Гимназия № 513 · Санкт-Петербург
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Демо-бейдж и кнопки управления -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1.5 bg-field border border-line font-mono text-[11px] uppercase tracking-wider text-muted select-none">
+          ДЕМО-РЕЖИМ · Оплата и интеграции отключены
+        </span>
+
+        <button
+          id="openParentModalBtn"
+          type="button"
+          class="px-3.5 py-2 bg-paper border border-ink text-xs font-medium text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+        >
+          Привязать родителя
+        </button>
+
+        <button
+          id="openBookingsBtn"
+          type="button"
+          class="px-3.5 py-2 bg-panel border border-ink text-xs font-medium text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span>Мои брони</span>
+          <span id="bookingsCountBadge" class="font-mono text-xs px-1.5 py-0.5 bg-accent text-paper tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. ПАНЕЛЬ ПАРАМЕТРОВ ПРЕДЗАКАЗА -->
+  <section aria-label="Параметры предзаказа" class="bg-panel border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Выбор даты -->
+        <div class="lg:col-span-5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Дата предзаказа</p>
+          <div id="dateSelector" class="grid grid-cols-3 border-t border-l border-line" role="group" aria-label="Выбор дня предзаказа">
+            <!-- Заполняется динамически скриптом -->
+          </div>
+        </div>
+
+        <!-- Выбор перемены выдачи -->
+        <div class="lg:col-span-5">
+          <label for="breakSelect" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+            Перемена выдачи на раздаче
+          </label>
+          <select
+            id="breakSelect"
+            class="w-full px-3.5 py-2.5 bg-paper border border-line text-sm text-ink font-sans cursor-pointer"
+          >
+            <option value="1-я перемена · 09:45 (Завтрак)">1-я перемена · 09:45 (Завтрак)</option>
+            <option value="2-я перемена · 10:45 (Второй завтрак)">2-я перемена · 10:45 (Второй завтрак)</option>
+            <option value="3-я перемена · 11:45 (Большой обед)" selected>3-я перемена · 11:45 (Большой обед)</option>
+            <option value="После 6-го урока · 14:25 (Полдник)">После 6-го урока · 14:25 (Полдник)</option>
+          </select>
+        </div>
+
+        <!-- Дедлайн приёма заказов -->
+        <div class="lg:col-span-2 lg:pt-6">
+          <div class="px-3.5 py-2.5 bg-field border border-line font-mono text-xs text-ink leading-snug">
+            Приём заказов на завтра открыт до <span class="text-accent font-medium tabular-nums">20:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНАЯ 2-КОЛОНОЧНАЯ РАБОЧАЯ СЕТКА: СЛЕВА КАТАЛОГ, СПРАВА ПОДНОС -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- 3. ЛЕВАЯ КОЛОНКА (8/12): КАТАЛОГ БЛЮД -->
+      <section aria-label="Меню школьной столовой" class="lg:col-span-8">
+        <!-- Вкладки категорий -->
+        <div id="categoryTabs" role="tablist" aria-label="Категории блюд" class="flex flex-wrap border-t border-l border-line mb-4">
+          <!-- Заполняется скриптом -->
+        </div>
+
+        <!-- Поиск и быстрые фильтры -->
+        <div class="p-3.5 bg-panel border border-line mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="w-full sm:w-64">
+            <label for="menuSearch" class="sr-only">Поиск по названию блюда</label>
+            <input
+              id="menuSearch"
+              type="text"
+              placeholder="Поиск блюда по названию..."
+              class="w-full px-3 py-2 bg-paper border border-line text-sm text-ink placeholder:text-muted"
+            >
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Быстрые фильтры">
+            <button type="button" data-filter="noDairy" aria-pressed="false" class="quick-filter px-3 py-1.5 bg-paper border border-line text-xs font-mono text-ink hover:border-ink transition-colors cursor-pointer">
+              Без молочного
+            </button>
+            <button type="button" data-filter="noMeat" aria-pressed="false" class="quick-filter px-3 py-1.5 bg-paper border border-line text-xs font-mono text-ink hover:border-ink transition-colors cursor-pointer">
+              Без мяса
+            </button>
+            <button type="button" data-filter="under120" aria-pressed="false" class="quick-filter px-3 py-1.5 bg-paper border border-line text-xs font-mono text-ink hover:border-ink transition-colors cursor-pointer tabular-nums">
+              До 120 ₽
+            </button>
+          </div>
+        </div>
+
+        <!-- Строка статуса каталога -->
+        <div class="flex items-center justify-between mb-4 font-mono text-xs text-muted">
+          <span id="catalogMeta" class="tabular-nums">Показано блюд: 20</span>
+          <span id="dishOfDayMeta" class="text-accent"></span>
+        </div>
+
+        <!-- Сетка блюд (2 колонки на широком экране, без 3 карточек в ряд) -->
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Отрисовывается скриптом со скелетонами -->
+        </div>
+      </section>
+
+      <!-- 4. ПРАВАЯ ЗАКРЕПЛЁННАЯ КОЛОНКА (4/12): ВАШ ПОДНОС И ОФОРМЛЕНИЕ -->
+      <aside id="traySection" aria-label="Ваш поднос и оформление заказа" class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="bg-panel border border-line">
+          <!-- Шапка колонки подноса -->
+          <div class="px-5 py-4 border-b border-line bg-field flex items-center justify-between gap-2">
+            <div>
+              <h2 id="trayPanelTitle" class="font-serif text-xl font-bold text-ink">Ваш поднос</h2>
+              <p id="trayContextMeta" class="font-mono text-[11px] text-muted mt-0.5"></p>
+            </div>
+            <button
+              id="clearTrayBtn"
+              type="button"
+              class="hidden font-mono text-xs text-muted underline underline-offset-4 hover:text-accent cursor-pointer"
+            >
+              Очистить
+            </button>
+          </div>
+
+          <!-- Контент текущего шага (Шаг 1 / Шаг 2 / Шаг 3 / Талон) -->
+          <div id="trayBody" class="p-5">
+            <!-- Отрисовывается скриптом -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- МОБИЛЬНАЯ ЗАКРЕПЛЁННАЯ КНОПКА ПЕРЕХОДА К ПОДНОСУ -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-ink text-paper border-t border-ink p-3 no-print">
+    <button
+      id="mobileTrayJumpBtn"
+      type="button"
+      class="w-full py-2.5 px-4 bg-accent text-paper font-mono text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer hover:bg-accentHover transition-colors"
+    >
+      <span id="mobileTraySummary" class="tabular-nums">Поднос · 0 блюд · 0 ₽</span>
+      <span>Перейти к подносу</span>
+    </button>
+  </div>
+
+  <!-- ПОДВАЛ С ОБЯЗАТЕЛЬНЫМИ ЮРИДИЧЕСКИМИ ССЫЛКАМИ -->
+  <footer class="mt-12 border-t border-line bg-panel no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="text-xs text-muted font-mono">
+        ГБОУ Гимназия № 513 · Школьная столовая · Демонстрационный прототип системы предзаказа
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-mono">
+        <button type="button" data-open-legal="offer" class="text-ink underline underline-offset-4 hover:text-accent cursor-pointer">
+          Публичная оферта
+        </button>
+        <button type="button" data-open-legal="privacy" class="text-ink underline underline-offset-4 hover:text-accent cursor-pointer">
+          Политика обработки персональных данных
+        </button>
+        <button type="button" data-open-legal="demo" class="text-ink underline underline-offset-4 hover:text-accent cursor-pointer">
+          О демо-режиме
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО -->
+  <div
+    id="modalOverlay"
+    class="hidden fixed inset-0 z-50 bg-ink/75 flex items-center justify-center p-4 no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-xl max-h-[88vh] bg-paper border border-ink flex flex-col">
+      <div class="px-5 py-4 border-b border-line bg-panel flex items-center justify-between gap-4">
+        <div>
+          <p id="modalSub" class="font-mono text-[11px] uppercase tracking-wider text-accent"></p>
+          <h3 id="modalTitle" class="font-serif text-xl font-bold text-ink leading-snug"></h3>
+        </div>
+        <button
+          id="modalCloseBtn"
+          type="button"
+          class="px-3 py-1.5 border border-ink bg-paper font-mono text-xs uppercase text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer shrink-0"
+        >
+          Закрыть
+        </button>
+      </div>
+      <div id="modalContent" class="p-5 overflow-y-auto text-sm text-ink leading-relaxed space-y-4">
+        <!-- Заполняется скриптом -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. АВТОРСКИЕ ПЛОСКИЕ INLINE SVG ИЛЛЮСТРАЦИИ (ВИД СВЕРХУ, EDITORIAL)
+         ========================================================================= */
+      function svgWrap(inner) {
+        return `<svg viewBox="0 0 120 96" width="120" height="96" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block" aria-hidden="true">
+          <rect width="120" height="96" fill="#E5DDD0"/>
+          ${inner}
+        </svg>`;
+      }
+
+      const DISH_SVGS = {
+        breakfast: svgWrap(`
+          <circle cx="44" cy="52" r="30" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="44" cy="52" r="22" fill="#EFE4C8" stroke="#CFC7B8" stroke-width="1"/>
+          <rect x="38" y="46" width="12" height="10" fill="#E6B84C" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="92" cy="30" r="15" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="92" cy="30" r="11" fill="#6F4531"/>
+          <circle cx="90" cy="68" r="16" fill="#D49A52" stroke="#1A1917" stroke-width="1.5"/>
+          <path d="M82 62 C88 60, 96 64, 98 72" stroke="#8C5623" stroke-width="1.5" fill="none"/>
+        `),
+        lunch1: svgWrap(`
+          <circle cx="34" cy="34" r="22" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="34" cy="34" r="16" fill="#9E2B25"/>
+          <circle cx="34" cy="34" r="5" fill="#F7F3EA"/>
+          <circle cx="80" cy="56" r="26" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="72" cy="58" r="13" fill="#EFE0A8"/>
+          <ellipse cx="89" cy="50" rx="10" ry="7" fill="#9C5732" stroke="#1A1917" stroke-width="1.2"/>
+          <circle cx="30" cy="74" r="13" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="30" cy="74" r="9" fill="#B66B36"/>
+        `),
+        cutlet_puree: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="30" fill="none" stroke="#CFC7B8" stroke-width="1"/>
+          <circle cx="48" cy="50" r="17" fill="#F1E09E" stroke="#C7B26B" stroke-width="1"/>
+          <path d="M40 46 Q48 42 54 48 Q46 54 40 50" fill="none" stroke="#D1BC73" stroke-width="1.2"/>
+          <ellipse cx="73" cy="46" rx="16" ry="11" fill="#A85D32" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="69" cy="44" r="1.5" fill="#592E16"/>
+          <circle cx="77" cy="48" r="1.5" fill="#592E16"/>
+          <circle cx="52" cy="36" r="3" fill="#4E7A45"/>
+          <circle cx="58" cy="34" r="2.5" fill="#4E7A45"/>
+        `),
+        goulash_buckwheat: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <path d="M32 48 A28 28 0 0 1 62 20 L62 76 A28 28 0 0 1 32 48 Z" fill="#9C7A54"/>
+          <circle cx="44" cy="40" r="1.5" fill="#63482B"/><circle cx="50" cy="50" r="1.5" fill="#63482B"/>
+          <circle cx="42" cy="58" r="1.5" fill="#63482B"/><circle cx="54" cy="34" r="1.5" fill="#63482B"/>
+          <circle cx="52" cy="64" r="1.5" fill="#63482B"/>
+          <path d="M62 24 A26 26 0 0 1 86 48 A26 26 0 0 1 62 72 Z" fill="#8A2C22"/>
+          <rect x="66" y="34" width="11" height="8" fill="#59291E" stroke="#1A1917" stroke-width="1"/>
+          <rect x="70" y="48" width="10" height="9" fill="#59291E" stroke="#1A1917" stroke-width="1"/>
+          <rect x="64" y="56" width="8" height="7" fill="#59291E" stroke="#1A1917" stroke-width="1"/>
+        `),
+        plov: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="28" fill="#E8C97A" stroke="#C4A152" stroke-width="1"/>
+          <rect x="44" y="36" width="10" height="3" fill="#D46624"/>
+          <rect x="64" y="54" width="10" height="3" fill="#D46624"/>
+          <rect x="52" y="60" width="9" height="3" fill="#D46624"/>
+          <rect x="48" y="44" width="11" height="8" fill="#B57B48" stroke="#1A1917" stroke-width="1"/>
+          <rect x="64" y="38" width="10" height="8" fill="#B57B48" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="60" cy="48" r="3" fill="#4E7A45"/>
+        `),
+        pasta_sausage: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="52" cy="50" r="21" fill="#F2D479" stroke="#C9A84B" stroke-width="1"/>
+          <path d="M38 44 Q48 38 56 46 M42 54 Q52 48 62 56 M40 60 Q50 56 58 62" stroke="#B89132" stroke-width="2" fill="none"/>
+          <rect x="68" y="30" width="12" height="34" fill="#C96B59" stroke="#1A1917" stroke-width="1.5"/>
+          <line x1="68" y1="38" x2="80" y2="38" stroke="#8A3E30" stroke-width="1"/>
+          <line x1="68" y1="47" x2="80" y2="47" stroke="#8A3E30" stroke-width="1"/>
+          <line x1="68" y1="56" x2="80" y2="56" stroke="#8A3E30" stroke-width="1"/>
+        `),
+        casserole: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="38" y="28" width="44" height="40" fill="#E3B35B" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="42" y="32" width="36" height="32" fill="#F2D896"/>
+          <path d="M44 42 Q60 36 74 44 Q60 52 46 56 Q60 60 72 58" stroke="#F7F3EA" stroke-width="4" fill="none"/>
+          <circle cx="50" cy="48" r="2" fill="#5E3A28"/>
+          <circle cx="68" cy="42" r="2" fill="#5E3A28"/>
+        `),
+        syrniki: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="47" cy="44" r="14" fill="#D99848" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="71" cy="54" r="14" fill="#D99848" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="47" cy="44" r="9" fill="#EAB86C"/>
+          <circle cx="71" cy="54" r="9" fill="#EAB86C"/>
+          <circle cx="74" cy="32" r="9" fill="#F7F3EA" stroke="#CFC7B8" stroke-width="1.5"/>
+        `),
+        borscht: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="29" fill="#9E2622" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="60" cy="48" r="9" fill="#F7F3EA"/>
+          <rect x="42" y="38" width="6" height="6" fill="#E8B874"/>
+          <rect x="70" y="56" width="6" height="6" fill="#E8B874"/>
+          <circle cx="58" cy="46" r="2" fill="#3D6B37"/>
+          <circle cx="63" cy="50" r="2" fill="#3D6B37"/>
+          <rect x="92" y="24" width="16" height="10" fill="#B57B42" stroke="#1A1917" stroke-width="1.2"/>
+        `),
+        chicken_soup: svgWrap(`
+          <circle cx="60" cy="48" r="38" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="29" fill="#E8C768" stroke="#C4A041" stroke-width="1"/>
+          <path d="M44 40 Q56 44 68 38 M42 54 Q58 50 74 58 M48 62 Q60 58 70 64" stroke="#F7F0C6" stroke-width="2" fill="none"/>
+          <circle cx="50" cy="46" r="4" fill="#D96E26"/>
+          <circle cx="68" cy="48" r="4" fill="#D96E26"/>
+          <circle cx="60" cy="36" r="2.5" fill="#3D6B37"/>
+        `),
+        vinegret: svgWrap(`
+          <circle cx="60" cy="48" r="36" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="26" fill="#8C2840"/>
+          <rect x="46" y="38" width="7" height="7" fill="#E8C97A"/>
+          <rect x="64" y="42" width="7" height="7" fill="#D96E26"/>
+          <rect x="52" y="54" width="7" height="7" fill="#E8C97A"/>
+          <circle cx="60" cy="36" r="3.5" fill="#5B8C46"/>
+          <circle cx="48" cy="52" r="3.5" fill="#5B8C46"/>
+          <circle cx="68" cy="56" r="3.5" fill="#5B8C46"/>
+        `),
+        cabbage_salad: svgWrap(`
+          <circle cx="60" cy="48" r="36" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="26" fill="#D8E0C2"/>
+          <path d="M42 40 L58 34 M46 52 L72 44 M44 60 L66 58" stroke="#9EB074" stroke-width="2.5"/>
+          <path d="M52 38 L66 42 M46 46 L60 54 M58 50 L74 52" stroke="#D96E26" stroke-width="2"/>
+          <circle cx="60" cy="48" r="2.5" fill="#3D6B37"/>
+        `),
+        sausage_roll: svgWrap(`
+          <rect x="20" y="32" width="80" height="32" fill="#D99B4E" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="14" y="40" width="10" height="16" fill="#BA5B49" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="96" y="40" width="10" height="16" fill="#BA5B49" stroke="#1A1917" stroke-width="1.5"/>
+          <line x1="36" y1="32" x2="46" y2="64" stroke="#8C5623" stroke-width="1.5"/>
+          <line x1="56" y1="32" x2="66" y2="64" stroke="#8C5623" stroke-width="1.5"/>
+          <line x1="76" y1="32" x2="86" y2="64" stroke="#8C5623" stroke-width="1.5"/>
+          <circle cx="32" cy="42" r="1.3" fill="#F7F3EA"/><circle cx="52" cy="46" r="1.3" fill="#F7F3EA"/>
+          <circle cx="72" cy="40" r="1.3" fill="#F7F3EA"/>
+        `),
+        mini_pizza: svgWrap(`
+          <circle cx="60" cy="48" r="36" fill="#D99B4E" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="29" fill="#B5382A"/>
+          <circle cx="60" cy="48" r="25" fill="#F0CE6E"/>
+          <circle cx="48" cy="40" r="6" fill="#C96459" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="70" cy="42" r="6" fill="#C96459" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="58" cy="58" r="6" fill="#C96459" stroke="#1A1917" stroke-width="1"/>
+          <circle cx="58" cy="46" r="2.5" fill="#4E7A45"/>
+          <circle cx="68" cy="56" r="2.5" fill="#4E7A45"/>
+        `),
+        cinnamon_bun: svgWrap(`
+          <circle cx="60" cy="48" r="32" fill="#D4954C" stroke="#1A1917" stroke-width="1.5"/>
+          <path d="M60 48 m-20 0 a20 20 0 1 0 40 0 a16 16 0 1 0 -32 0 a11 11 0 1 0 22 0 a6 6 0 1 0 -12 0" fill="none" stroke="#6E3B1C" stroke-width="3"/>
+          <circle cx="48" cy="36" r="1.5" fill="#F7F3EA"/><circle cx="70" cy="58" r="1.5" fill="#F7F3EA"/>
+        `),
+        apple_pie: svgWrap(`
+          <ellipse cx="60" cy="48" rx="38" ry="22" fill="#D99B4E" stroke="#1A1917" stroke-width="1.5"/>
+          <line x1="34" y1="48" x2="86" y2="48" stroke="#9C5F24" stroke-width="1.5"/>
+          <line x1="46" y1="42" x2="52" y2="54" stroke="#9C5F24" stroke-width="1.5"/>
+          <line x1="60" y1="42" x2="66" y2="54" stroke="#9C5F24" stroke-width="1.5"/>
+          <line x1="74" y1="42" x2="80" y2="54" stroke="#9C5F24" stroke-width="1.5"/>
+        `),
+        compote: svgWrap(`
+          <circle cx="60" cy="48" r="30" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="24" fill="#A65E2E"/>
+          <circle cx="52" cy="44" r="4" fill="#592C14"/>
+          <circle cx="66" cy="54" r="3.5" fill="#592C14"/>
+          <circle cx="60" cy="48" r="27" fill="none" stroke="#CFC7B8" stroke-width="1"/>
+        `),
+        cocoa: svgWrap(`
+          <circle cx="60" cy="48" r="30" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="88" y="42" width="12" height="12" fill="none" stroke="#1A1917" stroke-width="2"/>
+          <circle cx="60" cy="48" r="24" fill="#6E4431"/>
+          <circle cx="54" cy="42" r="5" fill="#8C5E47"/>
+        `),
+        tea_lemon: svgWrap(`
+          <circle cx="60" cy="48" r="30" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <rect x="88" y="42" width="12" height="12" fill="none" stroke="#1A1917" stroke-width="2"/>
+          <circle cx="60" cy="48" r="24" fill="#9E5222"/>
+          <circle cx="62" cy="46" r="11" fill="#F0CF52" stroke="#D9A826" stroke-width="1.5"/>
+          <line x1="62" y1="35" x2="62" y2="57" stroke="#F7F3EA" stroke-width="1"/>
+          <line x1="51" y1="46" x2="73" y2="46" stroke="#F7F3EA" stroke-width="1"/>
+        `),
+        kissel: svgWrap(`
+          <circle cx="60" cy="48" r="30" fill="#F7F3EA" stroke="#1A1917" stroke-width="1.5"/>
+          <circle cx="60" cy="48" r="24" fill="#9E2A47"/>
+          <circle cx="53" cy="43" r="3" fill="#C95974"/>
+          <circle cx="65" cy="52" r="2" fill="#C95974"/>
+        `)
+      };
+
+      /* =========================================================================
+         2. КАТАЛОГ БЛЮД ШКОЛЬНОЙ СТОЛОВОЙ 513 (20 ПОЗИЦИЙ)
+         ========================================================================= */
+      const MENU_ITEMS = [
+        {
+          id: 'c1', category: 'Комплексы', name: 'Школьный завтрак',
+          desc: 'Каша молочная овсяная со сливочным маслом, булочка сдобная, какао на молоке.',
+          weight: '420 г', kcal: 485, price: 135, allergens: 'Молоко, глютен',
+          hasDairy: true, hasMeat: false, svg: DISH_SVGS.breakfast
+        },
+        {
+          id: 'c2', category: 'Комплексы', name: 'Полный обед №1',
+          desc: 'Борщ со сметаной, куриная котлета с картофельным пюре, салат из капусты, компот.',
+          weight: '760 г', kcal: 790, price: 245, allergens: 'Молоко, глютен, яйцо',
+          hasDairy: true, hasMeat: true, svg: DISH_SVGS.lunch1
+        },
+        {
+          id: 'h1', category: 'Горячее', name: 'Куриная котлета с картофельным пюре',
+          desc: 'Рубленая котлета из филе цыплёнка на пару и воздушное картофельное пюре.',
+          weight: '260 г', kcal: 390, price: 145, allergens: 'Молоко, глютен, яйцо',
+          hasDairy: true, hasMeat: true, svg: DISH_SVGS.cutlet_puree
+        },
+        {
+          id: 'h2', category: 'Горячее', name: 'Гуляш из говядины с гречкой',
+          desc: 'Тушёная говядина в томатном соусе с рассыпчатой гречневой кашей.',
+          weight: '280 г', kcal: 430, price: 165, allergens: 'Глютен (соус)',
+          hasDairy: false, hasMeat: true, svg: DISH_SVGS.goulash_buckwheat
+        },
+        {
+          id: 'h3', category: 'Горячее', name: 'Плов со школьной курицей',
+          desc: 'Длиннозёрный рис с куриным филе, морковью и лёгкими пряностями.',
+          weight: '250 г', kcal: 410, price: 150, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: true, svg: DISH_SVGS.plov
+        },
+        {
+          id: 'h4', category: 'Горячее', name: 'Макароны с сыром и сосиской',
+          desc: 'Отварные макароны из твёрдых сортов с тёртым сыром и молочной сосиской.',
+          weight: '240 г', kcal: 420, price: 125, allergens: 'Молоко, глютен',
+          hasDairy: true, hasMeat: true, svg: DISH_SVGS.pasta_sausage
+        },
+        {
+          id: 'h5', category: 'Горячее', name: 'Творожная запеканка со сгущёнкой',
+          desc: 'Запечённый творог с ванилью, подаётся со сгущённым молоком.',
+          weight: '180 г', kcal: 340, price: 110, allergens: 'Молоко, яйцо, глютен',
+          hasDairy: true, hasMeat: false, svg: DISH_SVGS.casserole
+        },
+        {
+          id: 'h6', category: 'Горячее', name: 'Сырники со сметаной',
+          desc: 'Два румяных творожных сырника из пароконвектомата со сметаной 15%.',
+          weight: '170 г', kcal: 330, price: 115, allergens: 'Молоко, яйцо, глютен',
+          hasDairy: true, hasMeat: false, svg: DISH_SVGS.syrniki
+        },
+        {
+          id: 's1', category: 'Супы', name: 'Борщ со сметаной и гренками',
+          desc: 'Классический свекольный борщ на бульоне, ложка сметаны и пшеничные гренки.',
+          weight: '270 мл', kcal: 195, price: 85, allergens: 'Молоко, глютен',
+          hasDairy: true, hasMeat: true, svg: DISH_SVGS.borscht
+        },
+        {
+          id: 's2', category: 'Супы', name: 'Куриный суп с домашней лапшой',
+          desc: 'Прозрачный куриный бульон, яичная лапша, морковь и свежая зелень.',
+          weight: '250 мл', kcal: 165, price: 80, allergens: 'Глютен, яйцо',
+          hasDairy: false, hasMeat: true, svg: DISH_SVGS.chicken_soup
+        },
+        {
+          id: 'sl1', category: 'Салаты', name: 'Винегрет с зелёным горошком',
+          desc: 'Отварная свёкла, картофель, морковь, солёный огурец, горошек, масло.',
+          weight: '120 г', kcal: 130, price: 65, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.vinegret
+        },
+        {
+          id: 'sl2', category: 'Салаты', name: 'Салат из свежей капусты с морковью',
+          desc: 'Тонко нашинкованная белокочанная капуста, морковь и подсолнечное масло.',
+          weight: '110 г', kcal: 85, price: 55, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.cabbage_salad
+        },
+        {
+          id: 'b1', category: 'Выпечка', name: 'Сосиска в слоёном тесте',
+          desc: 'Свежая выпечка школьного цеха с курино-говяжьей сосиской и кунжутом.',
+          weight: '105 г', kcal: 295, price: 65, allergens: 'Глютен, яйцо, кунжут',
+          hasDairy: false, hasMeat: true, svg: DISH_SVGS.sausage_roll
+        },
+        {
+          id: 'b2', category: 'Выпечка', name: 'Школьная мини-пицца с ветчиной и сыром',
+          desc: 'Пышная основа, томатный соус, ветчина из индейки и расплавленный сыр.',
+          weight: '125 г', kcal: 335, price: 85, allergens: 'Молоко, глютен',
+          hasDairy: true, hasMeat: true, svg: DISH_SVGS.mini_pizza
+        },
+        {
+          id: 'b3', category: 'Выпечка', name: 'Булочка с корицей',
+          desc: 'Сдобная завитушка с молотой корицей и лёгкой сахарной посыпкой.',
+          weight: '85 г', kcal: 265, price: 50, allergens: 'Молоко, глютен, яйцо',
+          hasDairy: true, hasMeat: false, svg: DISH_SVGS.cinnamon_bun
+        },
+        {
+          id: 'b4', category: 'Выпечка', name: 'Пирожок печёный с яблоком',
+          desc: 'Мягкое дрожжевое тесто и начинка из печёных яблок с сахаром.',
+          weight: '90 г', kcal: 230, price: 55, allergens: 'Глютен, яйцо',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.apple_pie
+        },
+        {
+          id: 'd1', category: 'Напитки', name: 'Компот из сухофруктов',
+          desc: 'Насыщенный школьный компот из сушёных яблок, груш и чернослива.',
+          weight: '200 мл', kcal: 95, price: 40, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.compote
+        },
+        {
+          id: 'd2', category: 'Напитки', name: 'Какао на молоке',
+          desc: 'Горячий напиток из натурального какао-порошка на цельном молоке.',
+          weight: '200 мл', kcal: 155, price: 55, allergens: 'Молоко',
+          hasDairy: true, hasMeat: false, svg: DISH_SVGS.cocoa
+        },
+        {
+          id: 'd3', category: 'Напитки', name: 'Чай чёрный с лимоном',
+          desc: 'Свежезаваренный чёрный чай с долькой лимона и сахаром.',
+          weight: '200 мл', kcal: 45, price: 35, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.tea_lemon
+        },
+        {
+          id: 'd4', category: 'Напитки', name: 'Кисель ягодный',
+          desc: 'Тёплый клюквенно-смородиновый кисель на картофельном крахмале.',
+          weight: '200 мл', kcal: 110, price: 45, allergens: 'Нет основных',
+          hasDairy: false, hasMeat: false, svg: DISH_SVGS.kissel
+        }
+      ];
+
+      const CATEGORIES = ['Все блюда', 'Комплексы', 'Горячее', 'Супы', 'Салаты', 'Выпечка', 'Напитки'];
+
+      /* =========================================================================
+         3. ДИНАМИЧЕСКИЙ РАСЧЁТ УЧЕБНЫХ ДАТ ПРЕДЗАКАЗА
+         ========================================================================= */
+      function buildOrderDates() {
+        const weekdaysShort = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+        const weekdaysFull = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+        const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+        const labels = ['На завтра', 'На послезавтра', 'Через 2 дня'];
+        const featuredIds = ['h1', 'h2', 'h3'];
+
+        const dates = [];
+        const cursor = new Date();
+        let found = 0;
+
+        while (found < 3) {
+          cursor.setDate(cursor.getDate() + 1);
+          const dow = cursor.getDay();
+          if (dow === 0 || dow === 6) continue; // пропускаем выходные
+          dates.push({
+            key: `d${found}`,
+            label: labels[found],
+            shortDate: `${weekdaysShort[dow]}, ${cursor.getDate()} ${months[cursor.getMonth()].slice(0, 3)}`,
+            fullDate: `${weekdaysFull[dow]}, ${cursor.getDate()} ${months[cursor.getMonth()]}`,
+            featuredDishId: featuredIds[found]
+          });
+          found++;
+        }
+        return dates;
+      }
+
+      const ORDER_DATES = buildOrderDates();
+
+      /* =========================================================================
+         4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+         ========================================================================= */
+      const state = {
+        dateIndex: 0,
+        breakTime: '3-я перемена · 11:45 (Большой обед)',
+        category: 'Все блюда',
+        search: '',
+        filters: {
+          noDairy: false,
+          noMeat: false,
+          under120: false
+        },
+        tray: {}, // { dishId: quantity }
+        step: 1, // 1: сборка, 2: оформление, 3: имитация оплаты, 4: готовый талон
+        student: {
+          name: '',
+          grade: '7А',
+          cardNum: '',
+          comment: '',
+          payMethod: 'card', // 'card' | 'sbp'
+          agreeOffer: false,
+          agreePrivacy: false,
+          agreeDemo: false
+        },
+        activeTicket: null,
+        bookings: [] // список оформленных демо-броней
+      };
+
+      const menuGrid = document.getElementById('menuGrid');
+      const catalogMeta = document.getElementById('catalogMeta');
+      const dishOfDayMeta = document.getElementById('dishOfDayMeta');
+      const trayBody = document.getElementById('trayBody');
+      const trayPanelTitle = document.getElementById('trayPanelTitle');
+      const trayContextMeta = document.getElementById('trayContextMeta');
+      const clearTrayBtn = document.getElementById('clearTrayBtn');
+      const mobileTraySummary = document.getElementById('mobileTraySummary');
+      const bookingsCountBadge = document.getElementById('bookingsCountBadge');
+
+      let menuLoaderTimer = null;
+
+      /* =========================================================================
+         5. ГЕНЕРАЦИЯ ГРАФИЧЕСКОГО ДЕМО QR-КОДА (SVG)
+         ========================================================================= */
+      function generateDemoQrSvg(seedText) {
+        const size = 15;
+        let hash = 2166136261;
+        for (let i = 0; i < seedText.length; i++) {
+          hash ^= seedText.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const cells = [];
+        const isFinder = (r, c) => {
+          const inTL = r < 5 && c < 5;
+          const inTR = r < 5 && c >= size - 5;
+          const inBL = r >= size - 5 && c < 5;
+          if (!inTL && !inTR && !inBL) return null;
+          const lr = inBL ? r - (size - 5) : r;
+          const lc = inTR ? c - (size - 5) : c;
+          if (lr === 0 || lr === 4 || lc === 0 || lc === 4) return true;
+          if (lr === 2 && lc === 2) return true;
+          return false;
+        };
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const finder = isFinder(r, c);
+            let filled = false;
+            if (finder !== null) {
+              filled = finder;
+            } else {
+              hash = Math.imul(hash ^ (r * 31 + c * 17), 16777619);
+              filled = (hash >>> 0) % 2 === 0;
+            }
+            if (filled) {
+              cells.push(`<rect x="${c * 6}" y="${r * 6}" width="6" height="6" fill="#1A1917"/>`);
+            }
+          }
+        }
+        const total = size * 6;
+        return `<svg viewBox="0 0 ${total} ${total}" width="110" height="110" xmlns="http://www.w3.org/2000/svg" class="block bg-paper p-2 border border-ink" aria-label="Демонстрационный QR-код">${cells.join('')}</svg>`;
+      }
+
+      /* =========================================================================
+         6. ВСПОМОГАТЕЛЬНЫЕ РАСЧЁТЫ ПОДНОСА
+         ========================================================================= */
+      function parseWeight(weightStr) {
+        const m = String(weightStr).match(/\d+/);
+        return m ? parseInt(m[0], 10) : 0;
+      }
+
+      function getTrayTotals() {
+        let count = 0;
+        let sum = 0;
+        let weight = 0;
+        let kcal = 0;
+        const items = [];
+
+        for (const [id, qty] of Object.entries(state.tray)) {
+          if (qty <= 0) continue;
+          const dish = MENU_ITEMS.find(d => d.id === id);
+          if (!dish) continue;
+          count += qty;
+          sum += dish.price * qty;
+          weight += parseWeight(dish.weight) * qty;
+          kcal += dish.kcal * qty;
+          items.push({ dish, qty });
+        }
+        return { count, sum, weight, kcal, items };
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* =========================================================================
+         7. ОТРИСОВКА ПАНЕЛИ ДАТ И КАТЕГОРИЙ
+         ========================================================================= */
+      function renderDateSelector() {
+        const container = document.getElementById('dateSelector');
+        container.innerHTML = ORDER_DATES.map((d, idx) => {
+          const active = idx === state.dateIndex;
+          return `
+            <button
+              type="button"
+              data-date-idx="${idx}"
+              class="date-btn px-3 py-2 text-left border-r border-b border-line transition-colors cursor-pointer ${active ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-field'}"
+            >
+              <span class="block text-xs font-medium">${d.label}</span>
+              <span class="block font-mono text-[11px] tabular-nums ${active ? 'text-panel' : 'text-muted'}">${d.shortDate}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCategoryTabs() {
+        const container = document.getElementById('categoryTabs');
+        container.innerHTML = CATEGORIES.map(cat => {
+          const active = cat === state.category;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-category="${cat}"
+              class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-r border-b border-line transition-colors cursor-pointer ${active ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-panel'}"
+            >
+              ${cat}
+            </button>
+          `;
+        }).join('');
+      }
+
+      /* =========================================================================
+         8. СКЕЛЕТОН И КАТАЛОГ БЛЮД
+         ========================================================================= */
+      function renderMenuSkeleton() {
+        let html = '';
+        for (let i = 0; i < 6; i++) {
+          html += `
+            <div class="bg-panel border border-line p-4 flex gap-4" aria-busy="true">
+              <div class="w-24 h-20 shrink-0 skeleton-tone"></div>
+              <div class="flex-1 space-y-2.5">
+                <div class="h-4 w-3/4 skeleton-tone"></div>
+                <div class="h-3 w-full skeleton-tone"></div>
+                <div class="h-3 w-1/2 skeleton-tone"></div>
+                <div class="pt-2 flex justify-between items-center">
+                  <div class="h-5 w-14 skeleton-tone"></div>
+                  <div class="h-8 w-24 skeleton-tone"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        menuGrid.innerHTML = html;
+      }
+
+      function renderMenuContent() {
+        const currentDate = ORDER_DATES[state.dateIndex];
+        const featuredDish = MENU_ITEMS.find(d => d.id === currentDate.featuredDishId);
+        dishOfDayMeta.textContent = featuredDish ? `Блюдо дня (${currentDate.shortDate}): ${featuredDish.name}` : '';
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = MENU_ITEMS.filter(item => {
+          if (state.category !== 'Все блюда' && item.category !== state.category) return false;
+          if (state.filters.noDairy && item.hasDairy) return false;
+          if (state.filters.noMeat && item.hasMeat) return false;
+          if (state.filters.under120 && item.price > 120) return false;
+          if (q && !item.name.toLowerCase().includes(q) && !item.desc.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        catalogMeta.textContent = `Показано блюд: ${filtered.length}`;
+
+        if (filtered.length === 0) {
+          menuGrid.innerHTML = `
+            <div class="md:col-span-2 p-8 bg-panel border border-line text-center">
+              <p class="font-serif text-lg font-bold text-ink mb-1">Блюда по заданным условиям не найдены</p>
+              <p class="text-xs font-mono text-muted">Сбросьте фильтры или измените поисковый запрос.</p>
+            </div>
+          `;
+          return;
+        }
+
+        menuGrid.innerHTML = filtered.map(item => {
+          const qty = state.tray[item.id] || 0;
+          const isFeatured = item.id === currentDate.featuredDishId;
+          const controlHtml = qty === 0
+            ? `<button type="button" data-add-dish="${item.id}" class="px-3.5 py-2 bg-accent text-paper text-xs font-medium hover:bg-accentHover transition-colors cursor-pointer">В поднос</button>`
+            : `<div class="inline-flex items-center border border-ink bg-paper">
+                 <button type="button" data-dec-dish="${item.id}" aria-label="Уменьшить количество" class="px-2.5 py-1.5 font-mono text-xs text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">-</button>
+                 <span class="px-3 py-1.5 font-mono text-xs text-ink tabular-nums border-l border-r border-line">${qty}</span>
+                 <button type="button" data-add-dish="${item.id}" aria-label="Увеличить количество" class="px-2.5 py-1.5 font-mono text-xs text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">+</button>
+               </div>`;
+
+          return `
+            <article class="bg-panel border border-line p-4 flex flex-col justify-between gap-4">
+              <div class="flex gap-3.5">
+                <div class="w-24 sm:w-28 h-20 sm:h-24 shrink-0 border border-line bg-[#E5DDD0] overflow-hidden">
+                  ${item.svg}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-muted">${item.category}</span>
+                    ${isFeatured ? '<span class="font-mono text-[10px] uppercase px-1.5 py-0.5 bg-field border border-line text-accent">Блюдо дня</span>' : ''}
+                  </div>
+                  <h3 class="font-serif text-base font-bold text-ink leading-snug mb-1">${item.name}</h3>
+                  <p class="text-xs text-muted leading-relaxed">${item.desc}</p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-line flex items-end justify-between gap-3">
+                <div class="font-mono text-[11px] text-muted leading-snug tabular-nums">
+                  <div>${item.weight} · ${item.kcal} ккал</div>
+                  <div class="text-[10px]">Аллергены: ${item.allergens}</div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="font-mono text-base font-medium text-ink tabular-nums">${item.price} ₽</span>
+                  ${controlHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function loadMenuWithSkeleton(delayMs = 340) {
+        clearTimeout(menuLoaderTimer);
+        renderMenuSkeleton();
+        menuLoaderTimer = setTimeout(renderMenuContent, delayMs);
+      }
+
+      /* =========================================================================
+         9. ОТРИСОВКА ПРАВОЙ КОЛОНКИ «ВАШ ПОДНОС» (ШАГИ 1 - 4)
+         ========================================================================= */
+      function renderTrayPanel() {
+        const totals = getTrayTotals();
+        const currentDate = ORDER_DATES[state.dateIndex];
+        trayContextMeta.textContent = `${currentDate.shortDate} · ${state.breakTime.split(' (')[0]}`;
+        mobileTraySummary.textContent = `Поднос · ${totals.count} блюд · ${totals.sum} ₽`;
+        bookingsCountBadge.textContent = String(state.bookings.length);
+
+        // Кнопка очистки видна только на шаге 1 при наличии блюд
+        if (state.step === 1 && totals.count > 0) {
+          clearTrayBtn.classList.remove('hidden');
+        } else {
+          clearTrayBtn.classList.add('hidden');
+        }
+
+        // ШАГ 1: СБОРКА ПОДНОСА
+        if (state.step === 1) {
+          trayPanelTitle.textContent = 'Ваш поднос';
+
+          if (totals.count === 0) {
+            trayBody.innerHTML = `
+              <div class="py-8 text-center">
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3" aria-hidden="true">
+                  <rect x="4" y="10" width="36" height="24" stroke="#5C574E" stroke-width="1.5"/>
+                  <line x1="10" y1="22" x2="34" y2="22" stroke="#CFC7B8" stroke-width="1.5"/>
+                </svg>
+                <p class="font-serif text-base font-bold text-ink mb-1">Поднос пока пуст</p>
+                <p class="text-xs text-muted leading-relaxed">
+                  Выберите блюда из меню столовой слева. Предзаказ бронируется на выбранную перемену следующего учебного дня.
+                </p>
+              </div>
+            `;
+            return;
+          }
+
+          const listHtml = totals.items.map(({ dish, qty }) => `
+            <li class="py-3 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-ink leading-snug">${dish.name}</p>
+                <p class="font-mono text-[11px] text-muted tabular-nums">${dish.price} ₽ · ${dish.weight}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center border border-line bg-paper">
+                  <button type="button" data-dec-dish="${dish.id}" class="px-2 py-1 font-mono text-xs text-ink hover:bg-ink hover:text-paper cursor-pointer">-</button>
+                  <span class="px-2 py-1 font-mono text-xs tabular-nums">${qty}</span>
+                  <button type="button" data-add-dish="${dish.id}" class="px-2 py-1 font-mono text-xs text-ink hover:bg-ink hover:text-paper cursor-pointer">+</button>
+                </div>
+                <span class="font-mono text-xs text-ink w-12 text-right tabular-nums">${dish.price * qty} ₽</span>
+              </div>
+            </li>
+          `).join('');
+
+          trayBody.innerHTML = `
+            <ul class="divide-y divide-line border-b border-line mb-4">
+              ${listHtml}
+            </ul>
+
+            <dl class="space-y-1.5 font-mono text-xs text-muted mb-5 tabular-nums">
+              <div class="flex justify-between">
+                <dt>Общий вес / объём</dt>
+                <dd class="text-ink">${totals.weight} г/мл</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt>Калорийность</dt>
+                <dd class="text-ink">${totals.kcal} ккал</dd>
+              </div>
+              <div class="flex justify-between pt-2 border-t border-line text-sm font-medium text-ink">
+                <dt>Итого к оплате</dt>
+                <dd class="text-accent">${totals.sum} ₽</dd>
+              </div>
+            </dl>
+
+            <button
+              id="goToStep2Btn"
+              type="button"
+              class="w-full py-3 px-4 bg-accent text-paper text-sm font-medium hover:bg-accentHover transition-colors cursor-pointer"
+            >
+              Перейти к оформлению
+            </button>
+          `;
+          return;
+        }
+
+        // ШАГ 2: ДАННЫЕ УЧЕНИКА, ПРИВЯЗКА РОДИТЕЛЯ И СПОСОБ ОПЛАТЫ
+        if (state.step === 2) {
+          trayPanelTitle.textContent = 'Оформление брони';
+
+          const grades = [];
+          for (let g = 1; g <= 11; g++) {
+            ['А', 'Б', 'В'].forEach(l => grades.push(`${g}${l}`));
+          }
+          const gradeOptions = grades.map(gr => `<option value="${gr}" ${state.student.grade === gr ? 'selected' : ''}>${gr}</option>`).join('');
+
+          trayBody.innerHTML = `
+            <form id="checkoutForm" novalidate class="space-y-4">
+              <!-- Данные ученика -->
+              <div class="space-y-3">
+                <div>
+                  <label for="stName" class="block font-mono text-[11px] uppercase text-ink mb-1">Фамилия и имя ученика *</label>
+                  <input
+                    id="stName"
+                    type="text"
+                    value="${escapeHtml(state.student.name)}"
+                    placeholder="Иванов Артём"
+                    class="w-full px-3 py-2 bg-paper border border-line text-sm text-ink placeholder:text-muted"
+                  >
+                  <p id="errStName" class="hidden mt-1 font-mono text-[11px] text-accent"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="stGrade" class="block font-mono text-[11px] uppercase text-ink mb-1">Класс *</label>
+                    <select id="stGrade" class="w-full px-3 py-2 bg-paper border border-line font-mono text-sm text-ink cursor-pointer">
+                      ${gradeOptions}
+                    </select>
+                  </div>
+                  <div>
+                    <label for="stCard" class="block font-mono text-[11px] uppercase text-ink mb-1">Карта «Моя школа»</label>
+                    <input
+                      id="stCard"
+                      type="text"
+                      maxlength="8"
+                      value="${escapeHtml(state.student.cardNum)}"
+                      placeholder="8 цифр (опц.)"
+                      class="w-full px-3 py-2 bg-paper border border-line font-mono text-sm text-ink placeholder:text-muted tabular-nums"
+                    >
+                  </div>
+                </div>
+
+                <div>
+                  <label for="stComment" class="block font-mono text-[11px] uppercase text-ink mb-1">Комментарий для раздачи</label>
+                  <input
+                    id="stComment"
+                    type="text"
+                    value="${escapeHtml(state.student.comment)}"
+                    placeholder="Например: без лука, сметану отдельно"
+                    class="w-full px-3 py-2 bg-paper border border-line text-sm text-ink placeholder:text-muted"
+                  >
+                </div>
+              </div>
+
+              <!-- Блок привязки родительского контроля (неактивные кнопки) -->
+              <div class="p-3.5 bg-field border border-line space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase text-ink font-medium">Привязка родителя</span>
+                  <button type="button" id="inlineParentInfoBtn" class="font-mono text-[11px] text-accent underline underline-offset-2 hover:text-ink cursor-pointer">
+                    Подробнее о привязке
+                  </button>
+                </div>
+                <div class="space-y-2">
+                  <button type="button" disabled class="w-full py-2 px-3 bg-panel border border-line text-xs text-muted text-left cursor-not-allowed">
+                    Привязать родителя через Госуслуги (ЕСИА)
+                  </button>
+                  <button type="button" disabled class="w-full py-2 px-3 bg-panel border border-line text-xs text-muted text-left cursor-not-allowed">
+                    Привязать счёт родителя
+                  </button>
+                </div>
+                <p class="font-mono text-[10px] text-muted leading-snug">
+                  Функция демонстрационная: обращение к Госуслугам и внешним серверам отключено.
+                </p>
+              </div>
+
+              <!-- Выбор способа оплаты (демо) -->
+              <fieldset class="space-y-2">
+                <legend class="font-mono text-[11px] uppercase text-ink mb-1.5">Способ оплаты (демо)</legend>
+
+                <label class="flex items-center gap-2.5 p-2.5 bg-paper border border-line cursor-pointer">
+                  <input type="radio" name="payMethod" value="card" ${state.student.payMethod === 'card' ? 'checked' : ''}>
+                  <span class="text-xs text-ink">Баланс карты школьника <span class="font-mono text-muted tabular-nums">(демо: 1 250 ₽)</span></span>
+                </label>
+
+                <label class="flex items-center gap-2.5 p-2.5 bg-paper border border-line cursor-pointer">
+                  <input type="radio" name="payMethod" value="sbp" ${state.student.payMethod === 'sbp' ? 'checked' : ''}>
+                  <span class="text-xs text-ink">Оплата по СБП <span class="font-mono text-muted">(имитация)</span></span>
+                </label>
+
+                <label class="flex items-center gap-2.5 p-2.5 bg-field border border-line cursor-not-allowed opacity-75">
+                  <input type="radio" name="payMethod" value="parent" disabled>
+                  <span class="text-xs text-muted">Счёт родителя (требуется привязка · недоступно в демо)</span>
+                </label>
+              </fieldset>
+
+              <!-- Обязательные чекбоксы -->
+              <div class="space-y-2.5 pt-2 border-t border-line">
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input id="chkOffer" type="checkbox" ${state.student.agreeOffer ? 'checked' : ''} class="mt-0.5">
+                  <span class="text-xs text-muted leading-snug">
+                    Принимаю условия <button type="button" data-open-legal="offer" class="text-accent underline underline-offset-2 cursor-pointer">Публичной оферты (демо)</button>
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input id="chkPrivacy" type="checkbox" ${state.student.agreePrivacy ? 'checked' : ''} class="mt-0.5">
+                  <span class="text-xs text-muted leading-snug">
+                    Согласен с <button type="button" data-open-legal="privacy" class="text-accent underline underline-offset-2 cursor-pointer">Политикой обработки персональных данных</button>
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-2.5 cursor-pointer">
+                  <input id="chkDemo" type="checkbox" ${state.student.agreeDemo ? 'checked' : ''} class="mt-0.5">
+                  <span class="text-xs text-muted leading-snug">
+                    Понимаю, что сайт демонстрационный: реального заказа и списания денег не произойдёт
+                  </span>
+                </label>
+
+                <p id="errChecks" class="hidden font-mono text-[11px] text-accent"></p>
+              </div>
+
+              <!-- Кнопки действий -->
+              <div class="pt-2 flex flex-col gap-2">
+                <button
+                  type="submit"
+                  class="w-full py-3 px-4 bg-accent text-paper text-sm font-medium hover:bg-accentHover transition-colors cursor-pointer tabular-nums"
+                >
+                  Перейти к оплате (демо) · ${totals.sum} ₽
+                </button>
+                <button
+                  id="backToStep1Btn"
+                  type="button"
+                  class="w-full py-2.5 px-4 bg-paper border border-ink text-xs font-medium text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+                >
+                  Назад к подносу
+                </button>
+              </div>
+            </form>
+          `;
+          return;
+        }
+
+        // ШАГ 3: ЭКРАН ИМИТАЦИИ ОПЛАТЫ
+        if (state.step === 3) {
+          trayPanelTitle.textContent = 'Имитация оплаты';
+          const payLabel = state.student.payMethod === 'sbp' ? 'СБП (имитация)' : 'Карта школьника (демо)';
+
+          trayBody.innerHTML = `
+            <div class="space-y-4">
+              <div class="p-3.5 bg-field border border-line font-mono text-xs text-ink">
+                Демонстрационный платёжный шлюз. Реальные деньги не списываются.
+              </div>
+
+              <dl class="space-y-2 text-xs border-t border-b border-line py-3">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Ученик</dt>
+                  <dd class="font-medium text-ink text-right">${escapeHtml(state.student.name)}, ${state.student.grade}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Дата и перемена</dt>
+                  <dd class="font-mono text-ink text-right tabular-nums">${currentDate.shortDate} · ${state.breakTime.split(' (')[0]}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Способ оплаты</dt>
+                  <dd class="text-ink text-right">${payLabel}</dd>
+                </div>
+                <div class="flex justify-between gap-2 pt-2 border-t border-line font-mono text-sm font-medium">
+                  <dt class="text-ink">Сумма к списанию</dt>
+                  <dd class="text-accent tabular-nums">${totals.sum} ₽</dd>
+                </div>
+              </dl>
+
+              <div class="space-y-2">
+                <button
+                  id="confirmDemoPayBtn"
+                  type="button"
+                  class="w-full py-3 px-4 bg-ok text-paper text-sm font-medium hover:bg-ink transition-colors cursor-pointer"
+                >
+                  Подтвердить демо-оплату
+                </button>
+                <button
+                  id="backToStep2Btn"
+                  type="button"
+                  class="w-full py-2.5 px-4 bg-paper border border-ink text-xs font-medium text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+                >
+                  Изменить данные
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // ШАГ 4: ГОТОВЫЙ ТАЛОН НА ВЫДАЧУ В СТОЛОВОЙ 513
+        if (state.step === 4 && state.activeTicket) {
+          trayPanelTitle.textContent = 'Талон на выдачу';
+          const t = state.activeTicket;
+          const itemsList = t.items.map(i => `
+            <li class="flex justify-between gap-2 py-1 text-xs">
+              <span class="text-ink">${i.dish.name} × ${i.qty}</span>
+              <span class="font-mono text-muted tabular-nums">${i.dish.price * i.qty} ₽</span>
+            </li>
+          `).join('');
+
+          trayBody.innerHTML = `
+            <div id="printableTicket" class="bg-paper border border-ink p-4 space-y-4">
+              <div class="flex items-start justify-between gap-2 border-b border-line pb-3">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Столовая ГБОУ Гимназия № 513</p>
+                  <p class="font-mono text-2xl font-medium text-ink tabular-nums mt-0.5">${t.code}</p>
+                </div>
+                <span class="px-2 py-1 bg-ok text-paper font-mono text-[10px] uppercase tracking-wider">
+                  ОПЛАЧЕНО (ДЕМО)
+                </span>
+              </div>
+
+              <dl class="space-y-1.5 text-xs">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Дата</dt>
+                  <dd class="font-mono text-ink text-right tabular-nums">${t.dateFull}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Перемена</dt>
+                  <dd class="text-ink text-right">${t.breakTime}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Ученик</dt>
+                  <dd class="font-medium text-ink text-right">${escapeHtml(t.studentName)}, ${t.grade}</dd>
+                </div>
+                ${t.comment ? `<div class="flex justify-between gap-2"><dt class="text-muted">Комментарий</dt><dd class="text-ink text-right">${escapeHtml(t.comment)}</dd></div>` : ''}
+              </dl>
+
+              <ul class="border-t border-b border-line py-2 divide-y divide-line">
+                ${itemsList}
+              </ul>
+
+              <div class="flex justify-between items-center font-mono text-sm font-medium tabular-nums">
+                <span>Итого</span>
+                <span class="text-accent">${t.totalSum} ₽</span>
+              </div>
+
+              <div class="pt-2 flex flex-col items-center">
+                ${generateDemoQrSvg(t.code + t.studentName)}
+                <p class="font-mono text-[10px] text-muted mt-1.5 uppercase tracking-wider">Демонстрационный QR-код</p>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2 no-print">
+              <button
+                id="printTicketBtn"
+                type="button"
+                class="w-full py-2.5 px-4 bg-paper border border-ink text-xs font-medium text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+              >
+                Распечатать талон
+              </button>
+              <button
+                id="newOrderBtn"
+                type="button"
+                class="w-full py-2.5 px-4 bg-accent text-paper text-xs font-medium hover:bg-accentHover transition-colors cursor-pointer"
+              >
+                Новый заказ
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      /* =========================================================================
+         10. МОДАЛЬНЫЕ ОКНА (РОДИТЕЛЬ, МОИ БРОНИ, ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ)
+         ========================================================================= */
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalSub = document.getElementById('modalSub');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalContent = document.getElementById('modalContent');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openModal(sub, title, html) {
+        modalSub.textContent = sub;
+        modalTitle.textContent = title;
+        modalContent.innerHTML = html;
+        modalOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modalOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function openParentModal() {
+        openModal(
+          'Интеграция отключена в демо-режиме',
+          'Привязка родительского аккаунта',
+          `
+            <p class="text-sm text-ink">
+              В рабочей версии системы родитель может подтверждать меню ученика, устанавливать дневной лимит расходов и оплачивать предзаказы напрямую со своего счёта.
+            </p>
+            <div class="p-3.5 bg-field border border-line font-mono text-xs text-ink">
+              Внимание: это демонстрационный прототип. Все кнопки ниже намеренно заблокированы. Обращения к Госуслугам (ЕСИА), банковским системам и сервису «Моя школа» полностью отключены.
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <button type="button" disabled class="w-full py-3 px-4 bg-panel border border-line text-xs font-medium text-muted text-left cursor-not-allowed">
+                Подключить через Госуслуги (ЕСИА) · Недоступно в демо
+              </button>
+              <button type="button" disabled class="w-full py-3 px-4 bg-panel border border-line text-xs font-medium text-muted text-left cursor-not-allowed">
+                Привязать карту «Моя школа» / ЕКП · Недоступно в демо
+              </button>
+              <button type="button" disabled class="w-full py-3 px-4 bg-panel border border-line text-xs font-medium text-muted text-left cursor-not-allowed">
+                Отправить приглашение родителю по СМС · Недоступно в демо
+              </button>
+            </div>
+            <p class="font-mono text-[11px] text-muted">
+              Статус профиля ученика: Родитель не привязан · Недоступно в демо.
+            </p>
+          `
+        );
+      }
+
+      function openBookingsModal() {
+        if (state.bookings.length === 0) {
+          openModal(
+            'Текущая сессия · Демо-режим',
+            'Мои брони в столовой 513',
+            `<p class="text-sm text-muted">У вас пока нет оформленных демо-заказов. Соберите поднос и подтвердите предзаказ, чтобы талон появился в этом списке.</p>`
+          );
+          return;
+        }
+
+        const listHtml = state.bookings.map(b => `
+          <div class="p-4 bg-panel border border-line space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-sm font-medium text-ink tabular-nums">${b.code}</span>
+              <span class="px-2 py-0.5 bg-ok text-paper font-mono text-[10px] uppercase">ОПЛАЧЕНО (ДЕМО)</span>
+            </div>
+            <p class="font-mono text-xs text-muted tabular-nums">${b.dateFull} · ${b.breakTime}</p>
+            <p class="text-xs text-ink">Ученик: ${escapeHtml(b.studentName)}, ${b.grade}</p>
+            <p class="text-xs text-muted">${b.items.map(i => `${i.dish.name} × ${i.qty}`).join(', ')}</p>
+            <div class="pt-2 border-t border-line flex items-center justify-between">
+              <span class="font-mono text-sm font-medium text-accent tabular-nums">${b.totalSum} ₽</span>
+              <button type="button" data-cancel-booking="${b.code}" class="font-mono text-xs text-ink underline underline-offset-4 hover:text-accent cursor-pointer">
+                Отменить бронь
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        openModal('Текущая сессия · Демо-режим', 'Мои брони в столовой 513', `<div class="space-y-3">${listHtml}</div>`);
+      }
+
+      const LEGAL_CONTENT = {
+        offer: {
+          sub: 'Демонстрационный документ',
+          title: 'Публичная оферта сервиса «Столовая 513»',
+          html: `
+            <p>1. Настоящий документ носит исключительно демонстрационный характер и моделирует правила предварительного заказа питания в школьной столовой ГБОУ Гимназия № 513.</p>
+            <p>2. Сервис не осуществляет приём денежных средств, не формирует реальных обязательств перед комбинатом питания и не передаёт заказы на пищеблок.</p>
+            <p>3. В промышленной версии приём предзаказов на следующий учебный день завершается в 20:00, а отмена брони допускается не позднее 08:00 дня выдачи.</p>
+          `
+        },
+        privacy: {
+          sub: 'Федеральный закон № 152-ФЗ',
+          title: 'Политика обработки персональных данных',
+          html: `
+            <p>1. Все данные, вводимые пользователем в данном демонстрационном прототипе (имя ученика, класс, номер карты), хранятся исключительно в оперативной памяти браузера в рамках текущей вкладки.</p>
+            <p>2. Никакие сведения не отправляются на внешние серверы, в государственные информационные системы или третьим лицам.</p>
+            <p>3. При закрытии или обновлении страницы все введённые демонстрационные данные автоматически удаляются.</p>
+          `
+        },
+        demo: {
+          sub: 'Техническая справка',
+          title: 'О демонстрационном режиме',
+          html: `
+            <p>Данный сайт создан как интерактивный прототип программного обеспечения для онлайн-бронирования блюд в школьной столовой ГБОУ Гимназия № 513 (Санкт-Петербург).</p>
+            <p>Вы можете свободно выбирать день, перемену, собирать поднос, тестировать фильтры и оформлять демо-талоны с QR-кодом. Никаких реальных последствий, списаний средств или запросов к Госуслугам не происходит.</p>
+          `
+        }
+      };
+
+      /* =========================================================================
+         11. ОБРАБОТЧИКИ СОБЫТИЙ
+         ========================================================================= */
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalOverlay.classList.contains('hidden')) closeModal();
+      });
+
+      document.getElementById('openParentModalBtn').addEventListener('click', openParentModal);
+      document.getElementById('openBookingsBtn').addEventListener('click', openBookingsModal);
+
+      document.getElementById('breakSelect').addEventListener('change', (e) => {
+        state.breakTime = e.target.value;
+        renderTrayPanel();
+      });
+
+      document.getElementById('menuSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        loadMenuWithSkeleton(300);
+      });
+
+      clearTrayBtn.addEventListener('click', () => {
+        state.tray = {};
+        renderMenuContent();
+        renderTrayPanel();
+      });
+
+      document.getElementById('mobileTrayJumpBtn').addEventListener('click', () => {
+        document.getElementById('traySection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Глобальное делегирование кликов
+      document.addEventListener('click', (e) => {
+        // Выбор даты
+        const dateBtn = e.target.closest('.date-btn');
+        if (dateBtn) {
+          state.dateIndex = Number(dateBtn.dataset.dateIdx);
+          renderDateSelector();
+          renderTrayPanel();
+          loadMenuWithSkeleton(360);
+          return;
+        }
+
+        // Выбор категории
+        const catBtn = e.target.closest('.cat-btn');
+        if (catBtn) {
+          state.category = catBtn.dataset.category;
+          renderCategoryTabs();
+          loadMenuWithSkeleton(320);
+          return;
+        }
+
+        // Быстрые фильтры
+        const filterBtn = e.target.closest('.quick-filter');
+        if (filterBtn) {
+          const key = filterBtn.dataset.filter;
+          state.filters[key] = !state.filters[key];
+          filterBtn.setAttribute('aria-pressed', String(state.filters[key]));
+          filterBtn.classList.toggle('bg-ink', state.filters[key]);
+          filterBtn.classList.toggle('text-paper', state.filters[key]);
+          filterBtn.classList.toggle('bg-paper', !state.filters[key]);
+          filterBtn.classList.toggle('text-ink', !state.filters[key]);
+          loadMenuWithSkeleton(300);
+          return;
+        }
+
+        // Добавить блюдо в поднос
+        const addBtn = e.target.closest('[data-add-dish]');
+        if (addBtn) {
+          const id = addBtn.dataset.addDish;
+          if (state.step === 4) {
+            state.tray = {};
+            state.step = 1;
+          }
+          state.tray[id] = (state.tray[id] || 0) + 1;
+          renderMenuContent();
+          renderTrayPanel();
+          return;
+        }
+
+        // Уменьшить блюдо в подносе
+        const decBtn = e.target.closest('[data-dec-dish]');
+        if (decBtn) {
+          const id = decBtn.dataset.decDish;
+          if (state.tray[id] > 1) {
+            state.tray[id]--;
+          } else {
+            delete state.tray[id];
+          }
+          renderMenuContent();
+          renderTrayPanel();
+          return;
+        }
+
+        // Переходы между шагами подноса
+        if (e.target.closest('#goToStep2Btn')) {
+          state.step = 2;
+          renderTrayPanel();
+          return;
+        }
+        if (e.target.closest('#backToStep1Btn')) {
+          state.step = 1;
+          renderTrayPanel();
+          return;
+        }
+        if (e.target.closest('#backToStep2Btn')) {
+          state.step = 2;
+          renderTrayPanel();
+          return;
+        }
+        if (e.target.closest('#inlineParentInfoBtn')) {
+          openParentModal();
+          return;
+        }
+
+        // Подтверждение демо-оплаты -> генерация талона
+        if (e.target.closest('#confirmDemoPayBtn')) {
+          const totals = getTrayTotals();
+          const currentDate = ORDER_DATES[state.dateIndex];
+          const ticket = {
+            code: '№ 513-' + String(Math.floor(100 + Math.random() * 900)),
+            dateFull: currentDate.fullDate,
+            breakTime: state.breakTime,
+            studentName: state.student.name,
+            grade: state.student.grade,
+            comment: state.student.comment,
+            items: totals.items,
+            totalSum: totals.sum
+          };
+          state.activeTicket = ticket;
+          state.bookings.unshift(ticket);
+          state.step = 4;
+          renderTrayPanel();
+          return;
+        }
+
+        // Печать талона
+        if (e.target.closest('#printTicketBtn')) {
+          window.print();
+          return;
+        }
+
+        // Новый заказ
+        if (e.target.closest('#newOrderBtn')) {
+          state.tray = {};
+          state.activeTicket = null;
+          state.step = 1;
+          renderMenuContent();
+          renderTrayPanel();
+          return;
+        }
+
+        // Отмена брони в модальном окне «Мои брони»
+        const cancelBtn = e.target.closest('[data-cancel-booking]');
+        if (cancelBtn) {
+          const code = cancelBtn.dataset.cancelBooking;
+          state.bookings = state.bookings.filter(b => b.code !== code);
+          bookingsCountBadge.textContent = String(state.bookings.length);
+          openBookingsModal();
+          return;
+        }
+
+        // Юридические модальные окна
+        const legalBtn = e.target.closest('[data-open-legal]');
+        if (legalBtn) {
+          const doc = LEGAL_CONTENT[legalBtn.dataset.openLegal];
+          if (doc) openModal(doc.sub, doc.title, doc.html);
+        }
+      });
+
+      // Отправка формы шага 2 (валидация + короткий скелетон проверки 600 мс)
+      document.addEventListener('submit', (e) => {
+        if (e.target.id !== 'checkoutForm') return;
+        e.preventDefault();
+
+        const stName = document.getElementById('stName');
+        const stGrade = document.getElementById('stGrade');
+        const stCard = document.getElementById('stCard');
+        const stComment = document.getElementById('stComment');
+        const payMethod = document.querySelector('input[name="payMethod"]:checked');
+        const chkOffer = document.getElementById('chkOffer');
+        const chkPrivacy = document.getElementById('chkPrivacy');
+        const chkDemo = document.getElementById('chkDemo');
+
+        state.student.name = stName.value.trim();
+        state.student.grade = stGrade.value;
+        state.student.cardNum = stCard.value.trim();
+        state.student.comment = stComment.value.trim();
+        state.student.payMethod = payMethod ? payMethod.value : 'card';
+        state.student.agreeOffer = chkOffer.checked;
+        state.student.agreePrivacy = chkPrivacy.checked;
+        state.student.agreeDemo = chkDemo.checked;
+
+        const errStName = document.getElementById('errStName');
+        const errChecks = document.getElementById('errChecks');
+        let valid = true;
+
+        if (state.student.name.length < 3) {
+          errStName.textContent = 'Укажите фамилию и имя ученика.';
+          errStName.classList.remove('hidden');
+          valid = false;
+        } else {
+          errStName.classList.add('hidden');
+        }
+
+        if (!chkOffer.checked || !chkPrivacy.checked || !chkDemo.checked) {
+          errChecks.textContent = 'Для продолжения необходимо отметить все три пункта.';
+          errChecks.classList.remove('hidden');
+          valid = false;
+        } else {
+          errChecks.classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        // Короткий скелетон проверки заказа перед экраном оплаты (600 мс)
+        trayPanelTitle.textContent = 'Проверка заказа';
+        trayBody.innerHTML = `
+          <div class="py-6 space-y-3" aria-busy="true">
+            <div class="h-4 w-3/4 skeleton-tone"></div>
+            <div class="h-4 w-full skeleton-tone"></div>
+            <div class="h-4 w-2/3 skeleton-tone"></div>
+            <p class="font-mono text-xs text-muted pt-2">Проверка наличия блюд в столовой 513...</p>
+          </div>
+        `;
+
+        setTimeout(() => {
+          state.step = 3;
+          renderTrayPanel();
+        }, 600);
+      });
+
+      /* =========================================================================
+         12. ИНИЦИАЛИЗАЦИЯ
+         ========================================================================= */
+      renderDateSelector();
+      renderCategoryTabs();
+      renderTrayPanel();
+      loadMenuWithSkeleton(360);
+    })();
+  </script>
+</body>
+</html>
